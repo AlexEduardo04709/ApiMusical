@@ -1,0 +1,59 @@
+﻿@using ApiMusical.Models
+@model List<Cancion>
+
+<link rel="preconnect" href ="https://fonts.google.eapis.com" />
+
+<body id="deezer-api">
+	<main>
+		<div>
+			<form asp-action="Index" method="get" class="search-form">
+				<div>
+					<imput type="text"
+					name="busqueda"
+					class="search-imput"
+					placeholder="¿Qué quieres reproducir?"
+					autocomplete="off"
+					/>
+
+					<button type="sumbit" class="search-btn" buscar></button>
+
+				</div>
+			</form>
+		</div>
+
+		<hr class="divider" />
+		<h1 class="api-title">Lo popular en México</h1>
+
+		@if (Model != null && Model.Count > 0)
+		{
+			<ul class="results-grid">
+				@foreach (var cancion in Model)
+				{
+					<li class="songs-card">
+						<div class="card-layout">
+							<img src="@cancion.album.cover_medium" alt="Album @cancion.album.title" class="album-cover" />
+							<div class="song-info">
+								<h4 class="song-title">@cancion.title</h4>
+								<p class="artist-name">@cancion.artist.name</p>
+								<div class="info-group">
+									<span class="label">Disco:</span>
+									<span class="value album-name">@cancion.album.title</span>
+								</div>
+								<audio controls class="audio-player">
+									<source src="@cancion.preview" type="audio/mpeg">
+									Tu navegador no soporta audio.
+								</audio>
+							</div>
+						</div>
+					</li>
+				}
+			</ul>
+		}
+		else
+		{
+			<h1 class="status-message">No se encontraron resultados</h1>
+		}
+
+	</main>
+
+</body>
